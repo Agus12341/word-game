@@ -1,0 +1,207 @@
+/* VOWEL THIEF - a lamplit night-detective look: deep blue dark, amber light,
+   green for vowels brought home. System fonts only, no assets. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(1100px 600px at 50% -10%, #1d2c52 0%, #0d1526 55%, #070c17 100%);
+  color: #f2ead8;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 1060px; margin: 0 auto; padding: 16px 24px 30px; }
+
+.screen { text-align: center; }
+
+.kicker {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #e8b64c;
+  font-size: 15px;
+  margin: 6px 0 10px;
+}
+
+.logo {
+  font-size: 60px;
+  line-height: 0.95;
+  margin: 0 0 8px;
+  color: #ffd97a;
+  text-shadow: 0 4px 0 #7a4d12, 0 10px 28px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.04em;
+}
+
+.twist { font-size: 21px; color: #cfd9ee; margin: 4px 0 14px; }
+
+.demo {
+  background: rgba(10, 18, 36, 0.75);
+  border: 1px solid #31456f;
+  border-radius: 14px;
+  padding: 12px 16px 8px;
+  margin: 0 auto 14px;
+  max-width: 640px;
+}
+
+.demo-label { margin: 0 0 12px; color: #9fb4d8; font-size: 17px; letter-spacing: 0.08em; }
+
+.hint { font-size: 20px; color: #bcd0f2; font-style: italic; margin: 14px 0 4px; }
+
+.howto {
+  text-align: left;
+  background: rgba(232, 182, 76, 0.08);
+  border: 1px solid #e8b64c;
+  border-radius: 14px;
+  padding: 10px 24px 4px;
+  max-width: 760px;
+  margin: 0 auto 16px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.howto h2 { margin: 2px 0 6px; color: #ffd97a; font-size: 20px; letter-spacing: 0.06em; }
+.howto p { margin: 0 0 7px; }
+.howto b { color: #ffd97a; }
+
+.systems-line {
+  text-align: center;
+  font-weight: bold;
+  color: #7ee2a0;
+  letter-spacing: 0.05em;
+  font-size: 19px;
+}
+
+.big-btn {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: bold;
+  background: #e8b64c;
+  color: #221806;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 38px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #7a4d12;
+}
+.big-btn:hover { background: #ffd97a; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a4d12; }
+
+.play-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid #31456f;
+  padding-bottom: 8px;
+}
+
+.mini-logo { color: #ffd97a; font-weight: bold; font-size: 24px; letter-spacing: 0.12em; }
+.case-line { color: #9fb4d8; font-size: 17px; }
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 18px 0 6px;
+}
+
+.hud-item {
+  background: rgba(10, 18, 36, 0.8);
+  border: 1px solid #31456f;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 18px;
+  color: #cfd9ee;
+}
+.hud-item b { color: #ffd97a; font-size: 20px; }
+
+.night-kind { color: #9fb4d8; font-size: 17px; letter-spacing: 0.08em; margin: 10px 0 4px; }
+
+.board { padding: 26px 8px 8px; }
+
+.board.shake { animation: shake 0.4s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(11px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(6px); }
+}
+
+.tiles { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+
+.word-group { display: inline-flex; gap: 7px; margin-right: 16px; }
+.word-group:last-child { margin-right: 0; }
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 68px;
+  font-size: 40px;
+  font-weight: bold;
+  border-radius: 10px;
+  background: #16233f;
+  border: 2px solid #31456f;
+  color: #f2ead8;
+}
+
+.tile.slot { border-style: dashed; border-color: #e8b64c; background: rgba(232, 182, 76, 0.07); }
+
+.tile.filled {
+  background: #1d5c33;
+  border-color: #7ee2a0;
+  color: #c9ffd9;
+  animation: flip 0.35s ease;
+}
+
+@keyframes flip {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0deg); }
+}
+
+.feedback { min-height: 30px; font-size: 21px; margin: 16px 0 6px; color: #cfd9ee; }
+.feedback.good { color: #7ee2a0; }
+.feedback.bad { color: #ff8a7a; }
+
+.vowels { display: flex; gap: 14px; justify-content: center; margin: 14px 0 10px; }
+
+.vowel-btn {
+  font-family: inherit;
+  width: 74px;
+  height: 74px;
+  font-size: 36px;
+  font-weight: bold;
+  border-radius: 14px;
+  border: 2px solid #e8b64c;
+  background: #1d2c52;
+  color: #ffd97a;
+  cursor: pointer;
+}
+.vowel-btn:hover:not(:disabled) { background: #2a3f74; }
+.vowel-btn.got { background: #1d5c33; border-color: #7ee2a0; color: #c9ffd9; cursor: default; }
+.vowel-btn.missed { background: #5c1d1d; border-color: #ff8a7a; color: #ffb3a7; text-decoration: line-through; cursor: default; }
+
+.keys-line { color: #7e93b8; font-size: 16px; }
+
+.end-title { font-size: 72px; margin: 10px 0 6px; color: #ffd97a; letter-spacing: 0.03em; }
+
+.stats { display: flex; gap: 18px; justify-content: center; margin: 26px 0 30px; flex-wrap: wrap; }
+
+.stat {
+  background: rgba(10, 18, 36, 0.8);
+  border: 1px solid #31456f;
+  border-radius: 14px;
+  padding: 18px 30px;
+  min-width: 180px;
+}
+
+.stat-num { display: block; font-size: 46px; font-weight: bold; color: #7ee2a0; }
+.stat-label { display: block; color: #9fb4d8; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
